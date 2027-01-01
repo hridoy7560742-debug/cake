@@ -18,7 +18,7 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .brand { font-size: 1.3rem; font-weight: 700; letter-spacing: .12em; white-space: nowrap; }
 .brand span { color: var(--rose); }
 .nav-links { display: flex; gap: 34px; align-items: center; }
-.nav-links a, .footer-links a { font-size: .9rem; color: var(--muted); transition: color .2s; }
+.nav-links a, .footer-links a { font-size: .9rem; color: var(--muted); transition: color .2s; white-space: nowrap; }
 .nav-links a:hover, .footer-links a:hover { color: var(--rose-dark); }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 18px; background: var(--rose); color: white; padding: 14px 23px; border: 0; border-radius: 3px; font: 600 .88rem var(--sans); cursor: pointer; transition: background .2s, transform .2s; }
 .button:hover { background: var(--rose-dark); transform: translateY(-2px); }
@@ -51,13 +51,27 @@ h1 em, h2 em { color: var(--rose); font-weight: 600; }
 h2 { font-size: clamp(2.5rem, 4vw, 3.7rem); }
 .about-copy > p:not(.eyebrow) { color: var(--muted); margin: 20px 0; font-size: .92rem; }
 .about-copy .text-link { display: inline-block; margin-top: 13px; }
+.owner-section { display: grid; grid-template-columns: .8fr 1fr; align-items: center; gap: 10%; padding-top: 110px; padding-bottom: 110px; }
+.owner-portrait { position: relative; }
+.owner-portrait img { height: 500px; border-radius: 48% 48% 6px 6px; }
+.owner-badge { position: absolute; bottom: 24px; left: -28px; background: var(--rose); color: white; font-size: .7rem; font-weight: 700; letter-spacing: .06em; padding: 10px 16px; border-radius: 3px; box-shadow: 0 10px 30px #49342a22; }
+.owner-copy > p:not(.eyebrow) { color: var(--muted); margin: 20px 0; font-size: .92rem; max-width: 520px; }
+.owner-quote { font-family: var(--serif); font-size: 1.05rem; font-style: italic; line-height: 1.5; color: var(--ink); border-left: 2px solid var(--rose); padding-left: 18px; margin-top: 26px; max-width: 500px; }
+.owner-facts { display: flex; gap: 34px; flex-wrap: wrap; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); }
+.owner-facts strong { display: block; font-family: var(--serif); font-size: 1.8rem; line-height: 1.1; color: var(--rose-dark); }
+.owner-facts small { color: var(--muted); font-size: .72rem; letter-spacing: .04em; }
+.owner-signature { display: flex; flex-direction: column; gap: 2px; margin-top: 30px; }
+.owner-signature span { font-family: var(--serif); font-size: 1.5rem; font-style: italic; }
+.owner-signature small { color: var(--muted); font-size: .75rem; }
+.owner-signature a { color: var(--rose-dark); font-weight: 600; }
 .cakes-section { background: var(--paper); }
 .cakes-inner { padding-top: 95px; padding-bottom: 95px; }
 .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 35px; margin-bottom: 42px; }
 .section-heading > p { max-width: 350px; color: var(--muted); font-size: .88rem; }
 .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; }
 .product-card { background: var(--cream); padding: 12px; }
-.product-image { height: 275px; overflow: hidden; }
+.product-image { height: 275px; overflow: hidden; position: relative; }
+.pick-tag { position: absolute; top: 12px; left: 12px; z-index: 1; background: var(--rose); color: white; font-size: .62rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 5px 10px; border-radius: 2px; }
 .product-image img { transition: transform .45s; }
 .product-card:hover img { transform: scale(1.05); }
 .product-info { display: flex; justify-content: space-between; gap: 12px; padding: 18px 8px 13px; }
@@ -97,10 +111,12 @@ h2 { font-size: clamp(2.5rem, 4vw, 3.7rem); }
   .hero { gap: 4%; }
   .hero-visual { height: 390px; }
   .about-section { gap: 8%; }
+  .owner-section { gap: 7%; }
+  .owner-portrait img { height: 420px; }
   .product-image { height: 220px; }
   .contact-section { gap: 7%; }
 }
-@media (max-width: 650px) {
+@media (max-width: 760px) {
   .site-header { min-height: 72px; flex-wrap: wrap; }
   .menu-toggle { display: block; order: 3; }
   .header-order { margin-left: auto; margin-right: 8px; }
@@ -114,6 +130,10 @@ h2 { font-size: clamp(2.5rem, 4vw, 3.7rem); }
   .hero-note { margin-top: 35px; }
   .about-section { grid-template-columns: 1fr; padding-top: 75px; padding-bottom: 75px; gap: 55px; }
   .about-image { height: 350px; margin-right: 20px; }
+  .owner-section { grid-template-columns: 1fr; padding-top: 75px; padding-bottom: 75px; gap: 48px; }
+  .owner-portrait { margin-left: 20px; }
+  .owner-portrait img { height: 420px; }
+  .owner-badge { left: -20px; }
   .section-heading { display: block; }
   .section-heading > p { margin-top: 18px; }
   .cakes-inner { padding-top: 75px; padding-bottom: 75px; }
